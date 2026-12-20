@@ -1,0 +1,13 @@
+fh,name,industry,stages,gates,seq_low_mo,seq_mid_mo,seq_high_mo,par_low_mo,par_mid_mo,par_high_mo,saved_mid_mo,cost_low_k,cost_mid_k,cost_high_k,official_fee_usd,frontier_pace_pct,erosion_seq_mid_pct,erosion_par_mid_pct,npv_loss_seq_m,npv_loss_par_m,npv_saved_par_m
+ph-biosim,Biosimilars for the coming wave of biologic expiries,Medicines,2,2,78.0,96.0,114.0,76.5,93.0,109.5,3.0,100020,175110,250200,0,1.0,8.29,8.02,1867.22,1827.85,39.37
+aero-parts,"Precision castings, forgings and machined engine parts",Engines,3,3,39.0,58.5,78.0,35.3,52.9,70.5,5.6,1050,5605,10160,0,1.0,4.97,4.48,1300.73,1200.25,100.48
+aero-mro,Engine overhaul for India's growing fleet,Engines,2,2,36.0,54.0,72.0,33.0,49.5,66.0,4.5,1500,7250,13000,0,1.0,4.58,4.19,1220.70,1137.76,82.94
+chip-power,"Power chips for EVs, solar, rail and grid",Chips,3,3,39.0,52.5,66.0,36.0,48.0,60.0,4.5,430,1765,3100,0,5.0,23.80,21.55,1193.39,1109.45,83.93
+med-consum,Consumables at world scale,Devices,2,4,28.0,41.5,55.0,17.5,24.3,31.0,17.3,225,1078,1930,26067,1.0,3.50,2.03,982.80,613.18,369.62
+med-equip,"Portable ultrasound, monitors and dialysis machines",Devices,2,3,25.0,35.5,46.0,17.5,24.3,31.0,11.3,220,1050,1880,26067,5.0,15.53,10.36,859.93,613.18,246.76
+sw-erd,From billed hours to owned reference designs,Eng. software,2,2,18.0,33.0,48.0,16.5,30.8,45.0,2.3,550,2875,5200,0,3.0,8.47,7.87,806.99,758.43,48.56
+ph-glp1,Generic GLP-1 peptides for India and emerging markets,Medicines,2,2,18.0,30.0,42.0,16.5,27.0,37.5,3.0,120,410,700,0,2.0,5.08,4.56,742.05,675.55,66.50
+tc-oran,Open radios and small cells for export,Telecom,2,2,15.0,25.5,36.0,14.3,23.6,33.0,1.9,520,1860,3200,0,10.0,22.45,20.64,641.69,598.81,42.89
+ch-elec,Electronic-grade chemicals and gases,Specialty chem,1,1,12.0,24.0,36.0,12.0,24.0,36.0,0.0,200,1100,2000,0,4.0,8.16,8.16,607.44,607.44,0.00
+au-servo,Servo motors and drives,Automation,2,2,15.0,24.0,33.0,14.3,22.5,30.8,1.5,220,685,1150,0,3.0,6.09,5.70,607.44,572.77,34.67
+in-service,Calibration and service networks,Instruments,1,1,6.0,9.0,12.0,6.0,9.0,12.0,0.0,10,30,50,0,1.0,0.75,0.75,241.46,241.46,0.00

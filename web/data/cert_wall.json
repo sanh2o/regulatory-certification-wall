@@ -1,0 +1,1323 @@
+{
+  "meta": {
+    "title": "The Regulatory Certification Wall & Frontier Erosion Clock",
+    "sources": [
+      "ManufacturingAtlas knowhow.js (cliffs, cliffTypes, CLIFF_CONTEXT, gates, gatePaths)",
+      "ManufacturingAtlas moats.js (industries, ladders, footholds, climbers)"
+    ],
+    "counts": {
+      "gates": 26,
+      "gatePaths": 12,
+      "cliffs": 21,
+      "industries": 10,
+      "footholds": 42,
+      "climbers": 14
+    },
+    "units": {
+      "gateMo": "months [low, high]",
+      "gateK": "direct certification cost in US$ thousands [low, high] (excl. product R&D)",
+      "gateFee": "official filing fee in US$ (FY 2026 where available, else null)",
+      "cliffSales": "US$ billions/year (salesYr)",
+      "industryRev": "US$ billions/year (yr)",
+      "frontierPace": "annual frontier improvement fraction (e.g. 0.05 = 5%/yr)"
+    },
+    "patentCliffSummary": {
+      "totalSalesBn": 200.4,
+      "usYearMin": 2024,
+      "usYearMax": 2033,
+      "byType": {
+        "small": {
+          "label": "Small molecule",
+          "count": 10,
+          "salesBn": 64.8,
+          "uptake": 0.9,
+          "price": 0.2,
+          "indiaShare": 0.47
+        },
+        "peptide": {
+          "label": "Peptide",
+          "count": 1,
+          "salesBn": 19.2,
+          "uptake": 0.6,
+          "price": 0.35,
+          "indiaShare": 0.3
+        },
+        "bio": {
+          "label": "Biologic",
+          "count": 10,
+          "salesBn": 116.4,
+          "uptake": 0.4,
+          "price": 0.5,
+          "indiaShare": 0.15
+        }
+      },
+      "context": {
+        "evaluate": 300,
+        "usOnly": 230,
+        "usfdaPlants": 499
+      }
+    },
+    "standaloneGateIds": [
+      "g-anda",
+      "g-denovo",
+      "g-pma",
+      "g-tc"
+    ]
+  },
+  "cliffTypes": {
+    "small": {
+      "n": "Small molecule",
+      "s": "Small",
+      "uptake": 0.9,
+      "price": 0.2,
+      "india": 0.47,
+      "what": "Chemical drugs made by synthesis; copies are generics. India's home ground."
+    },
+    "peptide": {
+      "n": "Peptide",
+      "s": "Peptide",
+      "uptake": 0.6,
+      "price": 0.35,
+      "india": 0.3,
+      "what": "Short protein chains such as semaglutide; made by synthesis or fermentation. Few makers; India is building up."
+    },
+    "bio": {
+      "n": "Biologic",
+      "s": "Biologic",
+      "uptake": 0.4,
+      "price": 0.5,
+      "india": 0.15,
+      "what": "Antibodies and fusion proteins grown in cells; copies are biosimilars, costing $100\u2013250 m and 6\u20138 years each."
+    }
+  },
+  "cliffContext": {
+    "evaluate": 300,
+    "usOnly": 230,
+    "usfdaPlants": 499
+  },
+  "cliffs": [
+    {
+      "id": "keytruda",
+      "brand": "Keytruda",
+      "mol": "pembrolizumab",
+      "co": "Merck",
+      "type": "bio",
+      "us": 2028,
+      "conf": "B",
+      "usNote": "primary US compound patent December 2028; family patents 2029",
+      "eu": 2031,
+      "sales": 31.7,
+      "salesYr": 2025,
+      "area": "cancer"
+    },
+    {
+      "id": "eliquis",
+      "brand": "Eliquis",
+      "mol": "apixaban",
+      "co": "Bristol Myers Squibb, Pfizer",
+      "type": "small",
+      "us": 2028,
+      "conf": "B",
+      "usNote": "settled generic launch from 1 April 2028",
+      "eu": 2026,
+      "sales": 13.3,
+      "salesYr": 2024,
+      "salesNote": "as booked by BMS",
+      "area": "blood clots"
+    },
+    {
+      "id": "ozempic",
+      "brand": "Ozempic",
+      "mol": "semaglutide",
+      "co": "Novo Nordisk",
+      "type": "peptide",
+      "us": 2031,
+      "conf": "C",
+      "usNote": "US compound patent about 2031\u201332 (C); already expired in India (March 2026), with China, Canada and Brazil the same year",
+      "eu": 2031,
+      "other": "India 2026",
+      "sales": 19.2,
+      "salesYr": 2025,
+      "salesNote": "DKK 127 bn; Wegovy and Rybelsus are extra",
+      "area": "diabetes, obesity"
+    },
+    {
+      "id": "opdivo",
+      "brand": "Opdivo",
+      "mol": "nivolumab",
+      "co": "Bristol Myers Squibb",
+      "type": "bio",
+      "us": 2028,
+      "conf": "B",
+      "eu": 2030,
+      "sales": 9.3,
+      "salesYr": 2024,
+      "area": "cancer"
+    },
+    {
+      "id": "darzalex",
+      "brand": "Darzalex",
+      "mol": "daratumumab",
+      "co": "Johnson & Johnson (Genmab)",
+      "type": "bio",
+      "us": 2029,
+      "conf": "B",
+      "usNote": "both patent families expire 2029; the under-the-skin form has later patents",
+      "eu": 2031,
+      "sales": 11.7,
+      "salesYr": 2024,
+      "area": "cancer"
+    },
+    {
+      "id": "dupixent",
+      "brand": "Dupixent",
+      "mol": "dupilumab",
+      "co": "Sanofi, Regeneron",
+      "type": "bio",
+      "us": 2031,
+      "conf": "B",
+      "usNote": "one patent 2027; another extended to March 2031",
+      "eu": 2033,
+      "sales": 14.1,
+      "salesYr": 2024,
+      "salesNote": "\u20ac13.1 bn",
+      "area": "eczema, asthma"
+    },
+    {
+      "id": "eylea",
+      "brand": "Eylea",
+      "mol": "aflibercept",
+      "co": "Regeneron, Bayer",
+      "type": "bio",
+      "us": 2024,
+      "conf": "C",
+      "usNote": "first US biosimilar launched late 2024; formulation patents to 2027",
+      "sales": 9.5,
+      "salesYr": 2024,
+      "salesNote": "Regeneron US plus Bayer abroad",
+      "area": "eye disease"
+    },
+    {
+      "id": "stelara",
+      "brand": "Stelara",
+      "mol": "ustekinumab",
+      "co": "Johnson & Johnson",
+      "type": "bio",
+      "us": 2025,
+      "conf": "B",
+      "usNote": "US biosimilars from 2025",
+      "eu": 2024,
+      "sales": 10.4,
+      "salesYr": 2024,
+      "area": "psoriasis, Crohn's"
+    },
+    {
+      "id": "prolia",
+      "brand": "Prolia and Xgeva",
+      "mol": "denosumab",
+      "co": "Amgen",
+      "type": "bio",
+      "us": 2025,
+      "conf": "B",
+      "usNote": "US biosimilars from 2025",
+      "sales": 6.6,
+      "salesYr": 2024,
+      "area": "bone loss, bone cancer"
+    },
+    {
+      "id": "entresto",
+      "brand": "Entresto",
+      "mol": "sacubitril and valsartan",
+      "co": "Novartis",
+      "type": "small",
+      "us": 2025,
+      "conf": "B",
+      "usNote": "first US generics July 2025 (MSN, then Torrent)",
+      "sales": 7.8,
+      "salesYr": 2024,
+      "area": "heart failure"
+    },
+    {
+      "id": "januvia",
+      "brand": "Januvia and Janumet",
+      "mol": "sitagliptin",
+      "co": "Merck",
+      "type": "small",
+      "us": 2026,
+      "conf": "B",
+      "usNote": "May\u2013July 2026 under settlements",
+      "sales": 2.3,
+      "salesYr": 2024,
+      "area": "diabetes"
+    },
+    {
+      "id": "revlimid",
+      "brand": "Revlimid",
+      "mol": "lenalidomide",
+      "co": "Bristol Myers Squibb",
+      "type": "small",
+      "us": 2026,
+      "conf": "B",
+      "usNote": "volume-limited generics since 2022; unlimited from 31 January 2026",
+      "sales": 5.8,
+      "salesYr": 2024,
+      "area": "blood cancer"
+    },
+    {
+      "id": "pomalyst",
+      "brand": "Pomalyst",
+      "mol": "pomalidomide",
+      "co": "Bristol Myers Squibb",
+      "type": "small",
+      "us": 2026,
+      "conf": "C",
+      "sales": 3.5,
+      "salesYr": 2024,
+      "area": "blood cancer"
+    },
+    {
+      "id": "ibrance",
+      "brand": "Ibrance",
+      "mol": "palbociclib",
+      "co": "Pfizer",
+      "type": "small",
+      "us": 2027,
+      "conf": "B",
+      "usNote": "basic patent extended to 5 March 2027",
+      "eu": 2028,
+      "sales": 4.4,
+      "salesYr": 2024,
+      "area": "breast cancer"
+    },
+    {
+      "id": "xtandi",
+      "brand": "Xtandi",
+      "mol": "enzalutamide",
+      "co": "Astellas, Pfizer",
+      "type": "small",
+      "us": 2027,
+      "conf": "C",
+      "sales": 6,
+      "salesYr": 2024,
+      "salesNote": "approximate, Astellas fiscal year",
+      "area": "prostate cancer"
+    },
+    {
+      "id": "trulicity",
+      "brand": "Trulicity",
+      "mol": "dulaglutide",
+      "co": "Eli Lilly",
+      "type": "bio",
+      "us": 2027,
+      "conf": "B",
+      "usNote": "compound patent 2027; a GLP-1 peptide fused to an antibody fragment",
+      "eu": 2029,
+      "sales": 5.3,
+      "salesYr": 2024,
+      "area": "diabetes"
+    },
+    {
+      "id": "jardiance",
+      "brand": "Jardiance",
+      "mol": "empagliflozin",
+      "co": "Boehringer Ingelheim, Eli Lilly",
+      "type": "small",
+      "us": 2028,
+      "conf": "C",
+      "usNote": "August 2028; February 2029 with paediatric exclusivity",
+      "sales": 8,
+      "salesYr": 2024,
+      "salesNote": "approximate, both partners",
+      "area": "diabetes, heart, kidney"
+    },
+    {
+      "id": "farxiga",
+      "brand": "Farxiga",
+      "mol": "dapagliflozin",
+      "co": "AstraZeneca",
+      "type": "small",
+      "us": 2028,
+      "conf": "B",
+      "usNote": "August 2028; February 2029 with paediatric exclusivity",
+      "sales": 7.7,
+      "salesYr": 2024,
+      "area": "diabetes, heart, kidney"
+    },
+    {
+      "id": "cosentyx",
+      "brand": "Cosentyx",
+      "mol": "secukinumab",
+      "co": "Novartis",
+      "type": "bio",
+      "us": 2029,
+      "conf": "B",
+      "eu": 2030,
+      "sales": 6.1,
+      "salesYr": 2024,
+      "area": "psoriasis, arthritis"
+    },
+    {
+      "id": "skyrizi",
+      "brand": "Skyrizi",
+      "mol": "risankizumab",
+      "co": "AbbVie",
+      "type": "bio",
+      "us": 2033,
+      "conf": "B",
+      "usNote": "compound patents 2033 (AbbVie 10-K)",
+      "sales": 11.7,
+      "salesYr": 2024,
+      "area": "psoriasis, Crohn's"
+    },
+    {
+      "id": "rinvoq",
+      "brand": "Rinvoq",
+      "mol": "upadacitinib",
+      "co": "AbbVie",
+      "type": "small",
+      "us": 2033,
+      "conf": "B",
+      "usNote": "compound patents 2033; settlements block US generics before April 2037",
+      "sales": 6,
+      "salesYr": 2024,
+      "area": "arthritis, eczema"
+    }
+  ],
+  "gates": [
+    {
+      "id": "g-cdsco",
+      "n": "Indian marketing approval",
+      "ind": "pharma",
+      "body": "CDSCO (India)",
+      "mo": [
+        6,
+        18
+      ],
+      "k": [
+        20,
+        200
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Approval to sell a generic or new drug in India; the first step for the home market."
+    },
+    {
+      "id": "g-anda",
+      "n": "US generic approval (ANDA)",
+      "ind": "pharma",
+      "body": "US FDA",
+      "mo": [
+        24,
+        48
+      ],
+      "k": [
+        1000,
+        5000
+      ],
+      "fee": 358247,
+      "conf": "B",
+      "feeNote": "FY 2026 ANDA fee (Federal Register)",
+      "note": "Development, a bioequivalence study and FDA review (goal 10 months), plus a plant inspection. India has about 500 FDA-approved plants."
+    },
+    {
+      "id": "g-whopq",
+      "n": "WHO prequalification",
+      "ind": "pharma",
+      "body": "WHO",
+      "mo": [
+        12,
+        24
+      ],
+      "k": [
+        100,
+        500
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Lets UN agencies and donors buy the product; the route into African and Asian tenders."
+    },
+    {
+      "id": "g-biosim",
+      "n": "US biosimilar approval",
+      "ind": "pharma",
+      "body": "US FDA",
+      "mo": [
+        72,
+        96
+      ],
+      "k": [
+        100000,
+        250000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Cell line, process, analytical comparison and usually a clinical study; the biggest gate in medicines short of a new drug."
+    },
+    {
+      "id": "g-iso13485",
+      "n": "ISO 13485 quality system",
+      "ind": "medtech",
+      "body": "certification body",
+      "mo": [
+        6,
+        12
+      ],
+      "k": [
+        20,
+        80
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "The device quality system every regulator expects first."
+    },
+    {
+      "id": "g-cdscomd",
+      "n": "Indian device licence",
+      "ind": "medtech",
+      "body": "CDSCO (MDR 2017)",
+      "mo": [
+        3,
+        9
+      ],
+      "k": [
+        5,
+        50
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Licence to make and sell under India's Medical Devices Rules."
+    },
+    {
+      "id": "g-510k",
+      "n": "US 510(k) clearance",
+      "ind": "medtech",
+      "body": "US FDA",
+      "mo": [
+        6,
+        12
+      ],
+      "k": [
+        100,
+        1000
+      ],
+      "fee": 26067,
+      "conf": "C",
+      "feeNote": "FY 2026 standard fee; $6,517 for small firms",
+      "note": "For devices like ones already on sale: bench and safety testing, then FDA review (goal 90 review days)."
+    },
+    {
+      "id": "g-mdr",
+      "n": "EU CE mark under MDR",
+      "ind": "medtech",
+      "body": "EU notified body",
+      "mo": [
+        13,
+        22
+      ],
+      "k": [
+        100,
+        800
+      ],
+      "fee": null,
+      "conf": "B",
+      "note": "Most notified bodies take 13\u201318 months for quality system plus product (EU survey, 2025); makers report about 20 months."
+    },
+    {
+      "id": "g-denovo",
+      "n": "US De Novo clearance",
+      "ind": "medtech",
+      "body": "US FDA",
+      "mo": [
+        12,
+        24
+      ],
+      "k": [
+        500,
+        3000
+      ],
+      "fee": 173782,
+      "conf": "C",
+      "feeNote": "FY 2026 standard fee",
+      "note": "For new, moderate-risk devices with nothing similar on the market."
+    },
+    {
+      "id": "g-pma",
+      "n": "US premarket approval (PMA)",
+      "ind": "medtech",
+      "body": "US FDA",
+      "mo": [
+        36,
+        84
+      ],
+      "k": [
+        10000,
+        100000
+      ],
+      "fee": 579272,
+      "conf": "C",
+      "feeNote": "FY 2026 standard fee",
+      "note": "For high-risk devices such as implants; usually needs clinical trials."
+    },
+    {
+      "id": "g-as9100",
+      "n": "AS9100 aerospace quality",
+      "ind": "aero",
+      "body": "certification body",
+      "mo": [
+        6,
+        12
+      ],
+      "k": [
+        20,
+        60
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "The entry ticket for any aerospace supplier."
+    },
+    {
+      "id": "g-nadcap",
+      "n": "Nadcap special-process accreditation",
+      "ind": "aero",
+      "body": "PRI (industry body)",
+      "mo": [
+        9,
+        18
+      ],
+      "k": [
+        30,
+        100
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Heat treatment, coatings, welding and testing audited process by process."
+    },
+    {
+      "id": "g-part145",
+      "n": "Repair-station approval",
+      "ind": "aero",
+      "body": "DGCA, EASA, FAA (Part 145)",
+      "mo": [
+        12,
+        24
+      ],
+      "k": [
+        500,
+        3000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Approval to overhaul aircraft parts; each foreign regulator approves separately."
+    },
+    {
+      "id": "g-oemqual",
+      "n": "Engine- or aircraft-maker qualification",
+      "ind": "aero",
+      "body": "the engine or aircraft maker",
+      "mo": [
+        24,
+        48
+      ],
+      "k": [
+        1000,
+        10000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "First-article inspection, process freeze and a track record; the maker decides."
+    },
+    {
+      "id": "g-tc",
+      "n": "Type certificate for a new engine",
+      "ind": "aero",
+      "body": "DGCA, EASA, FAA",
+      "mo": [
+        60,
+        120
+      ],
+      "k": [
+        1000000,
+        2000000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Years of ground and flight tests on top of design; the gate behind the jet-engine moat."
+    },
+    {
+      "id": "g-iatf",
+      "n": "IATF 16949 automotive quality",
+      "ind": "automation",
+      "body": "certification body",
+      "mo": [
+        9,
+        18
+      ],
+      "k": [
+        30,
+        100
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Needed to supply car-makers and their suppliers."
+    },
+    {
+      "id": "g-aecq",
+      "n": "AEC-Q100 automotive chip qualification",
+      "ind": "chips",
+      "body": "Automotive Electronics Council test standard",
+      "mo": [
+        6,
+        12
+      ],
+      "k": [
+        200,
+        1000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Stress tests of about 1,000 hours on parts from several lots."
+    },
+    {
+      "id": "g-ppap",
+      "n": "Car-maker design-in and approval (PPAP)",
+      "ind": "chips",
+      "body": "the car-maker or its supplier",
+      "mo": [
+        24,
+        36
+      ],
+      "k": [
+        200,
+        2000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "A part is designed into a model years before it ships."
+    },
+    {
+      "id": "g-fabqual",
+      "n": "Qualification at a chip fab",
+      "ind": "chem",
+      "body": "the chipmaker",
+      "mo": [
+        12,
+        36
+      ],
+      "k": [
+        200,
+        2000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Gases and chemicals are tested lot by lot before a fab switches supplier."
+    },
+    {
+      "id": "g-ce",
+      "n": "EU CE marking for machinery",
+      "ind": "automation",
+      "body": "self-declared or notified body",
+      "mo": [
+        3,
+        9
+      ],
+      "k": [
+        20,
+        150
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Safety and electromagnetic tests for machines and drives sold in Europe."
+    },
+    {
+      "id": "g-sil",
+      "n": "Functional-safety certification (IEC 61508)",
+      "ind": "automation",
+      "body": "T\u00dcV and similar",
+      "mo": [
+        12,
+        24
+      ],
+      "k": [
+        200,
+        1000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Needed for drives and controls that protect people."
+    },
+    {
+      "id": "g-17025",
+      "n": "ISO/IEC 17025 lab accreditation",
+      "ind": "instr",
+      "body": "NABL (India) and peers",
+      "mo": [
+        6,
+        12
+      ],
+      "k": [
+        10,
+        50
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Makes a calibration or test lab's results accepted abroad."
+    },
+    {
+      "id": "g-tec",
+      "n": "Indian telecom testing and security certification",
+      "ind": "telecom",
+      "body": "TEC (MTCTE), NCCS",
+      "mo": [
+        3,
+        12
+      ],
+      "k": [
+        20,
+        200
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Mandatory testing and security certification for network gear sold in India."
+    },
+    {
+      "id": "g-optrial",
+      "n": "Operator field trials",
+      "ind": "telecom",
+      "body": "the operator",
+      "mo": [
+        12,
+        24
+      ],
+      "k": [
+        500,
+        3000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "Months of live-network trials before a first large order."
+    },
+    {
+      "id": "g-soc2",
+      "n": "SOC 2 Type II report",
+      "ind": "indsoft",
+      "body": "auditor",
+      "mo": [
+        6,
+        12
+      ],
+      "k": [
+        50,
+        200
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "What enterprise buyers ask of a software or AI service before sharing data."
+    },
+    {
+      "id": "g-safesw",
+      "n": "Safety-critical software qualification (ISO 26262, DO-178C)",
+      "ind": "indsoft",
+      "body": "assessors and certifying authorities",
+      "mo": [
+        12,
+        36
+      ],
+      "k": [
+        500,
+        5000
+      ],
+      "fee": null,
+      "conf": "C",
+      "note": "For software in cars and aircraft; multiplies the cost of every line."
+    }
+  ],
+  "gatePaths": [
+    {
+      "fh": "ph-glp1",
+      "name": "Generic GLP-1 peptides for India and emerging markets",
+      "ind": "pharma",
+      "indShort": "Medicines",
+      "rung": 3,
+      "frontierPace": 0.02,
+      "gap": 1.0,
+      "tamBn": 20.0,
+      "capexM": 100.0,
+      "yrsToCompete": 1.0,
+      "stages": [
+        [
+          "g-cdsco"
+        ],
+        [
+          "g-whopq"
+        ]
+      ],
+      "note": "India first (patent expired March 2026), then donor and emerging-market tenders; the US only after about 2031, through an ANDA."
+    },
+    {
+      "fh": "ph-biosim",
+      "name": "Biosimilars for the coming wave of biologic expiries",
+      "ind": "pharma",
+      "indShort": "Medicines",
+      "rung": 3,
+      "frontierPace": 0.01,
+      "gap": 1.3,
+      "tamBn": 60.0,
+      "capexM": 200.0,
+      "yrsToCompete": 5.0,
+      "stages": [
+        [
+          "g-cdsco"
+        ],
+        [
+          "g-biosim"
+        ]
+      ],
+      "note": "Home approval, then the long US biosimilar programme."
+    },
+    {
+      "fh": "med-consum",
+      "name": "Consumables at world scale",
+      "ind": "medtech",
+      "indShort": "Devices",
+      "rung": 0,
+      "frontierPace": 0.01,
+      "gap": 1.2,
+      "tamBn": 110.0,
+      "capexM": 30.0,
+      "yrsToCompete": 2.0,
+      "stages": [
+        [
+          "g-iso13485",
+          "g-cdscomd"
+        ],
+        [
+          "g-510k",
+          "g-mdr"
+        ]
+      ],
+      "note": "Quality system and Indian licence together, then the US and EU at the same time."
+    },
+    {
+      "fh": "med-equip",
+      "name": "Portable ultrasound, monitors and dialysis machines",
+      "ind": "medtech",
+      "indShort": "Devices",
+      "rung": 3,
+      "frontierPace": 0.05,
+      "gap": 1.5,
+      "tamBn": 30.0,
+      "capexM": 50.0,
+      "yrsToCompete": 4.0,
+      "stages": [
+        [
+          "g-iso13485"
+        ],
+        [
+          "g-510k",
+          "g-mdr"
+        ]
+      ],
+      "note": "Portable equipment usually goes the 510(k) route."
+    },
+    {
+      "fh": "aero-mro",
+      "name": "Engine overhaul for India's growing fleet",
+      "ind": "aero",
+      "indShort": "Engines",
+      "rung": 1,
+      "frontierPace": 0.01,
+      "gap": 1.2,
+      "tamBn": 55.0,
+      "capexM": 200.0,
+      "yrsToCompete": 2.0,
+      "stages": [
+        [
+          "g-part145"
+        ],
+        [
+          "g-oemqual"
+        ]
+      ],
+      "note": "Repair-station approval, then the engine maker's licence for each engine type."
+    },
+    {
+      "fh": "aero-parts",
+      "name": "Precision castings, forgings and machined engine parts",
+      "ind": "aero",
+      "indShort": "Engines",
+      "rung": 2,
+      "frontierPace": 0.01,
+      "gap": 1.3,
+      "tamBn": 30.0,
+      "capexM": 100.0,
+      "yrsToCompete": 4.0,
+      "stages": [
+        [
+          "g-as9100"
+        ],
+        [
+          "g-nadcap"
+        ],
+        [
+          "g-oemqual"
+        ]
+      ],
+      "note": "Each step needs the one before it."
+    },
+    {
+      "fh": "chip-power",
+      "name": "Power chips for EVs, solar, rail and grid",
+      "ind": "chips",
+      "indShort": "Chips",
+      "rung": 2,
+      "frontierPace": 0.05,
+      "gap": 1.5,
+      "tamBn": 30.0,
+      "capexM": 400.0,
+      "yrsToCompete": 4.0,
+      "stages": [
+        [
+          "g-iatf"
+        ],
+        [
+          "g-aecq"
+        ],
+        [
+          "g-ppap"
+        ]
+      ],
+      "note": "Car-makers buy a part for the life of a model, so design-in comes long before volume."
+    },
+    {
+      "fh": "ch-elec",
+      "name": "Electronic-grade chemicals and gases",
+      "ind": "chem",
+      "indShort": "Specialty chem",
+      "rung": 3,
+      "frontierPace": 0.04,
+      "gap": 1.4,
+      "tamBn": 60.0,
+      "capexM": 100.0,
+      "yrsToCompete": 3.0,
+      "stages": [
+        [
+          "g-fabqual"
+        ]
+      ],
+      "note": "One gate, but each fab runs its own."
+    },
+    {
+      "fh": "au-servo",
+      "name": "Servo motors and drives",
+      "ind": "automation",
+      "indShort": "Automation",
+      "rung": 2,
+      "frontierPace": 0.03,
+      "gap": 1.3,
+      "tamBn": 15.0,
+      "capexM": 50.0,
+      "yrsToCompete": 3.0,
+      "stages": [
+        [
+          "g-ce"
+        ],
+        [
+          "g-sil"
+        ]
+      ],
+      "note": "Basic CE marking first; safety-rated versions later."
+    },
+    {
+      "fh": "tc-oran",
+      "name": "Open radios and small cells for export",
+      "ind": "telecom",
+      "indShort": "Telecom",
+      "rung": 3,
+      "frontierPace": 0.1,
+      "gap": 1.3,
+      "tamBn": 15.0,
+      "capexM": 100.0,
+      "yrsToCompete": 2.0,
+      "stages": [
+        [
+          "g-tec"
+        ],
+        [
+          "g-optrial"
+        ]
+      ],
+      "note": "Indian certification, then live trials with an operator."
+    },
+    {
+      "fh": "in-service",
+      "name": "Calibration and service networks",
+      "ind": "instr",
+      "indShort": "Instruments",
+      "rung": 1,
+      "frontierPace": 0.01,
+      "gap": 1.0,
+      "tamBn": 15.0,
+      "capexM": 5.0,
+      "yrsToCompete": 1.0,
+      "stages": [
+        [
+          "g-17025"
+        ]
+      ],
+      "note": "Accreditation is the whole gate for a calibration network."
+    },
+    {
+      "fh": "sw-erd",
+      "name": "From billed hours to owned reference designs",
+      "ind": "indsoft",
+      "indShort": "Eng. software",
+      "rung": 1,
+      "frontierPace": 0.03,
+      "gap": 1.0,
+      "tamBn": 100.0,
+      "capexM": 20.0,
+      "yrsToCompete": 2.0,
+      "stages": [
+        [
+          "g-soc2"
+        ],
+        [
+          "g-safesw"
+        ]
+      ],
+      "note": "Owned reference designs for cars or aircraft need safety-critical qualification."
+    }
+  ],
+  "industries": [
+    {
+      "id": "ai",
+      "n": "AI models and services",
+      "short": "AI",
+      "rev": 150,
+      "lo": 90,
+      "hi": 250,
+      "yr": 2025,
+      "gm": 60,
+      "top5": 80,
+      "certMoat": 0,
+      "metric": "capability at a fixed cost",
+      "conf": "C",
+      "ladderSummary": {
+        "rungCount": 5,
+        "avgF": 0.196,
+        "maxF": 0.5,
+        "topGm": 60.0,
+        "maxBar": 5,
+        "maxCapexM": 10000.0,
+        "maxYrs": 6.0
+      }
+    },
+    {
+      "id": "chips",
+      "n": "Semiconductors",
+      "short": "Chips",
+      "rev": 792,
+      "lo": 792,
+      "hi": 796,
+      "yr": 2025,
+      "gm": 55,
+      "top5": 45,
+      "certMoat": 1,
+      "metric": "transistor density and performance per watt",
+      "conf": "A",
+      "ladderSummary": {
+        "rungCount": 7,
+        "avgF": 0.0843,
+        "maxF": 0.2,
+        "topGm": 85.0,
+        "maxBar": 5,
+        "maxCapexM": 20000.0,
+        "maxYrs": 15.0
+      }
+    },
+    {
+      "id": "aero",
+      "n": "Jet engines",
+      "short": "Engines",
+      "rev": 130,
+      "lo": 95,
+      "hi": 160,
+      "yr": 2025,
+      "gm": 35,
+      "top5": 95,
+      "certMoat": 3,
+      "metric": "fuel burn",
+      "conf": "C",
+      "ladderSummary": {
+        "rungCount": 5,
+        "avgF": 0.012,
+        "maxF": 0.02,
+        "topGm": 35.0,
+        "maxBar": 5,
+        "maxCapexM": 5000.0,
+        "maxYrs": 20.0
+      }
+    },
+    {
+      "id": "pharma",
+      "n": "Medicines",
+      "short": "Medicines",
+      "rev": 1700,
+      "lo": 1600,
+      "hi": 1750,
+      "yr": 2025,
+      "gm": 75,
+      "top5": 25,
+      "certMoat": 3,
+      "metric": "new mechanisms of action",
+      "conf": "B",
+      "ladderSummary": {
+        "rungCount": 5,
+        "avgF": 0.016,
+        "maxF": 0.05,
+        "topGm": 75.0,
+        "maxBar": 5,
+        "maxCapexM": 2000.0,
+        "maxYrs": 12.0
+      }
+    },
+    {
+      "id": "medtech",
+      "n": "Medical devices",
+      "short": "Devices",
+      "rev": 570,
+      "lo": 544,
+      "hi": 679,
+      "yr": 2025,
+      "gm": 60,
+      "top5": 30,
+      "certMoat": 3,
+      "metric": "image quality and clinical outcomes",
+      "conf": "B",
+      "ladderSummary": {
+        "rungCount": 5,
+        "avgF": 0.036,
+        "maxF": 0.05,
+        "topGm": 65.0,
+        "maxBar": 5,
+        "maxCapexM": 1000.0,
+        "maxYrs": 12.0
+      }
+    },
+    {
+      "id": "indsoft",
+      "n": "Engineering software",
+      "short": "Eng. software",
+      "rev": 88,
+      "lo": 87,
+      "hi": 89,
+      "yr": 2025,
+      "gm": 85,
+      "top5": 60,
+      "certMoat": 2,
+      "metric": "solver accuracy and workflow coverage",
+      "conf": "B",
+      "ladderSummary": {
+        "rungCount": 5,
+        "avgF": 0.038,
+        "maxF": 0.05,
+        "topGm": 88.0,
+        "maxBar": 5,
+        "maxCapexM": 500.0,
+        "maxYrs": 15.0
+      }
+    },
+    {
+      "id": "instr",
+      "n": "Scientific instruments",
+      "short": "Instruments",
+      "rev": 60,
+      "lo": 42,
+      "hi": 66,
+      "yr": 2025,
+      "gm": 55,
+      "top5": 45,
+      "certMoat": 1,
+      "metric": "sensitivity and resolution",
+      "conf": "C",
+      "ladderSummary": {
+        "rungCount": 5,
+        "avgF": 0.036,
+        "maxF": 0.08,
+        "topGm": 60.0,
+        "maxBar": 5,
+        "maxCapexM": 300.0,
+        "maxYrs": 10.0
+      }
+    },
+    {
+      "id": "automation",
+      "n": "Factory automation and machine tools",
+      "short": "Automation",
+      "rev": 250,
+      "lo": 180,
+      "hi": 350,
+      "yr": 2025,
+      "gm": 40,
+      "top5": 35,
+      "certMoat": 1,
+      "metric": "precision, speed and uptime",
+      "conf": "C",
+      "ladderSummary": {
+        "rungCount": 6,
+        "avgF": 0.03,
+        "maxF": 0.05,
+        "topGm": 55.0,
+        "maxBar": 4,
+        "maxCapexM": 300.0,
+        "maxYrs": 10.0
+      }
+    },
+    {
+      "id": "chem",
+      "n": "Specialty chemicals and materials",
+      "short": "Specialty chem",
+      "rev": 900,
+      "lo": 630,
+      "hi": 1210,
+      "yr": 2025,
+      "gm": 35,
+      "top5": 15,
+      "certMoat": 2,
+      "metric": "purity and performance in use",
+      "conf": "C",
+      "ladderSummary": {
+        "rungCount": 5,
+        "avgF": 0.02,
+        "maxF": 0.05,
+        "topGm": 40.0,
+        "maxBar": 5,
+        "maxCapexM": 500.0,
+        "maxYrs": 10.0
+      }
+    },
+    {
+      "id": "telecom",
+      "n": "Telecom networks",
+      "short": "Telecom",
+      "rev": 87,
+      "lo": 80,
+      "hi": 100,
+      "yr": 2025,
+      "gm": 40,
+      "top5": 75,
+      "certMoat": 2,
+      "metric": "spectral efficiency and cost per bit",
+      "conf": "C",
+      "ladderSummary": {
+        "rungCount": 5,
+        "avgF": 0.102,
+        "maxF": 0.15,
+        "topGm": 80.0,
+        "maxBar": 5,
+        "maxCapexM": 500.0,
+        "maxYrs": 15.0
+      }
+    }
+  ]
+}

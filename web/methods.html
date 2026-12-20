@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Methods &amp; Sources · Regulatory Certification Wall</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap doc">
+    <section class="hero">
+      <div class="kicker">Methodology · Equations · Provenance</div>
+      <h1>Methods &amp; sources</h1>
+      <p class="thesis">Every calculation runs locally in <code>web/js/model.js</code> (pure ESM, zero side effects) from curated ManufacturingAtlas JSON built by <code>scripts/build_data.py</code>.</p>
+    </section>
+
+    <h2>1. Sequential vs. Parallel Gate-Path Duration</h2>
+    <p>Each certification path is a sequence of stages containing one or more gates (<code>mo = [low, high]</code> months; <code>k = [low, high]</code> direct cost in US$ thousands, excluding product R&amp;D).</p>
+    <div class="eq">Sequential duration = Σ (gate.mo) across all unique gates in the path + extraDelayMo
+Stage-parallel duration = Σ max(gate.mo for gate in stage)
+Overlapped parallel = max(maxGateMo, stagePar − overlap × min(prevStage, curStage)) + extraDelayMo</div>
+    <p>Overlap fraction is clamped to <code>[0, 0.8]</code> and every output is bounded so <code>maxGateMo ≤ parallel ≤ sequential</code>.</p>
+
+    <h2>2. Frontier Erosion Penalty</h2>
+    <p>In industries where the global leader improves performance at annual pace <code>f</code> (<code>moats.js</code>), waiting <code>delayYears = delayMonths / 12</code> in approval queues allows the frontier to advance ahead of a static filing dossier:</p>
+    <div class="eq">Frontier erosion = (1 + f)^(delayMonths / 12) − 1</div>
+
+    <h2>3. Patent-Cliff Window Compression &amp; Delay NPV Penalty</h2>
+    <p>Given peak annual revenue <code>R</code> ($M), gross margin <code>m</code>, discount rate <code>r</code> (WACC), fixed exclusivity window <code>T</code> (years), and launch delay <code>d = delayMonths / 12</code>:</p>
+    <div class="eq">Annual cashflow: CF = R × m
+PV annuity: A(CF, r, t) = CF × (1 − (1 + r)^−t) / r   (or CF × t when r = 0)
+Base PV: A(CF, r, T)
+Delayed (cliff-compressed) PV: A(CF, r, max(0, T − d)) / (1 + r)^d
+NPV lost to delay: Base PV − Delayed PV
+Total penalty: NPV lost to delay + direct certification cash burn ($M)</div>
+    <p>All numeric helpers normalize IEEE 754 negative zero (<code>-0</code>) to <code>+0</code>.</p>
+
+    <h2>4. Sources &amp; Confidence Grades</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Dataset</th><th>Source file</th><th>Records</th><th>Confidence</th></tr></thead>
+        <tbody>
+          <tr><td>Certification gates &amp; paths</td><td><code>ManufacturingAtlas/main/web/data/knowhow.js</code></td><td class="n">26 gates, 12 paths</td><td><span class="kind sourced">B / C</span></td></tr>
+          <tr><td>Blockbuster patent cliffs</td><td><code>ManufacturingAtlas/main/web/data/knowhow.js</code></td><td class="n">21 drugs ($200.4B/yr)</td><td><span class="kind sourced">B / C</span></td></tr>
+          <tr><td>Industries &amp; value ladders</td><td><code>ManufacturingAtlas/main/web/data/moats.js</code></td><td class="n">10 industries, 42 footholds</td><td><span class="kind ours">A / B / C</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:10px;">Confidence scale: <b>A</b> = official statistics or widely reported facts; <b>B</b> = credible secondary sources or FY 2026 Federal Register fee schedules; <b>C</b> = curated engineering judgements meant for scenario comparison.</p>
+
+    <h2>5. Limitations</h2>
+    <ul>
+      <li>Direct cost ranges exclude clinical-trial drug discovery R&amp;D, manufacturing plant capex, and patent litigation.</li>
+      <li>Official statutory fees (<code>fee</code>) are populated where a published FY 2026 US FDA fee exists (ANDA $358,247; 510(k) $26,067; De Novo $173,782; PMA $579,272).</li>
+      <li>The parallel overlap slider models an illustrative schedule compression across stages, not guaranteed agency concurrency.</li>
+    </ul>
+
+    <h2>6. Reproducibility</h2>
+    <div class="eq">python3 scripts/build_data.py
+node --test tests/model.test.mjs
+python3 scripts/qa_domain.py
+node scripts/results.mjs</div>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({
+      brandMain: 'Certification Wall',
+      brandSub: 'ManufacturingAtlas',
+      repo: 'https://github.com/sanh2o/regulatory-certification-wall',
+      tabs: [['home', 'index.html', 'Gates'], ['calc', 'calculator.html', 'Calculator'], ['meth', 'methods.html', 'Methods & sources']],
+      active: 'meth',
+      footerHtml: '<span>Data: ManufacturingAtlas <code>knowhow.js</code> &amp; <code>moats.js</code></span><span><a href="index.html">Back to Gates</a></span>',
+    });
+  </script>
+</body>
+</html>

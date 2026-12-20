@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Regulatory Certification Wall &amp; Frontier Erosion Clock</title>
+  <meta name="description" content="Direct certification fees, multi-year approval queues, patent-cliff windows, and frontier-pace erosion across 26 gates, 12 paths, 21 cliffs, and 10 industries.">
+  <meta property="og:title" content="The Regulatory Certification Wall &amp; Frontier Erosion Clock">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Industrial Moats · 26 Gates · 21 Patent Cliffs</div>
+      <h1>Sitting in a 4-year approval queue lets the frontier pull 30%+ ahead</h1>
+      <p class="thesis">Official filing fees look tiny beside real approval delays. Across 12 multi-stage certification paths in 10 industries, waiting through sequential queues compounds frontier erosion <code>(1 + f)^t − 1</code> and compresses patent-cliff revenue windows totaling over $200B/yr.</p>
+    </section>
+
+    <div class="kpis" id="hero-kpis" style="margin-bottom:18px;"></div>
+
+    <div class="card panel" style="margin-bottom:16px;">
+      <h3>Gate-path approval timeline: sequential vs. stage-parallel (months)</h3>
+      <div class="sub">Solid bar = stage-parallel midpoint (low–high whiskers on sequential); faint bar = sequential sum. Source: ManufacturingAtlas <code>knowhow.js</code>.</div>
+      <div class="legend">
+        <span><i style="background:#D3CEC2"></i>Sequential duration (midpoint)</span>
+        <span><i style="background:#1A6B6D"></i>Stage-parallel duration (midpoint)</span>
+        <span><i style="background:#C0553A"></i>Biosimilar mega-path</span>
+        <span><i style="background:#B58129"></i>Low–high range whisker</span>
+      </div>
+      <div id="chart-timeline"></div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:16px;">
+      <div class="card panel">
+        <h3>Frontier erosion clock: <code>(1 + f)^t − 1</code></h3>
+        <div class="sub">How far the global leader pulls ahead during an approval queue of 0–8 years. Dashed line marks the 4-year queue threshold.</div>
+        <div id="chart-erosion"></div>
+      </div>
+      <div class="card panel">
+        <h3>Patent-cliff pool by molecule type ($B/yr)</h3>
+        <div class="sub">21 blockbuster medicines ($200.4B/yr) facing US expiry across 2024–2033; biologics cost $100–250M and 6–8 yr to copy.</div>
+        <div id="chart-cliffs"></div>
+        <div id="cliff-notes" class="small" style="margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <div class="sec-h" style="margin:18px 0 8px;">
+      <h2 style="margin:0;">12 certification paths ranked by duration</h2>
+      <span class="small">Direct cash burn excludes product R&amp;D. Click any path to simulate overlap, WACC &amp; delay shocks.</span>
+      <a class="btn ghost" href="calculator.html">Open simulator →</a>
+    </div>
+    <div class="tbl" style="margin-bottom:18px;">
+      <table id="tbl-paths"></table>
+    </div>
+
+    <div class="callout terra">
+      <b>Why standalone mega-gates skew the moat:</b> Outside the 12 foothold paths, a new jet-engine type certificate (<code>g-tc</code>) requires <b>60–120 months</b> and <b>$1.0–2.0B</b> in direct certification cost—dwarfing FY 2026 FDA filing fees (<code>g-anda</code>: $358k; <code>g-pma</code>: $579k; <code>g-510k</code>: $26k).
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { COL, fmt, renderChrome, svg, text, scale, ticks, hover, clear, hBars } from './js/kit.js';
+    import { indexGates, computePathMetrics, frontierErosion, summarizeCliffs } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Certification Wall',
+      brandSub: 'ManufacturingAtlas',
+      repo: 'https://github.com/sanh2o/regulatory-certification-wall',
+      tabs: [['home', 'index.html', 'Gates'], ['calc', 'calculator.html', 'Calculator'], ['meth', 'methods.html', 'Methods & sources']],
+      active: 'home',
+      footerHtml: '<span>Data: ManufacturingAtlas <code>knowhow.js</code> &amp; <code>moats.js</code> (26 gates · 12 paths · 21 cliffs · 10 industries)</span><span><a href="methods.html">Methods &amp; sources</a></span>',
+    });
+
+    const data = await (await fetch('./data/cert_wall.json')).json();
+    const gatesById = indexGates(data.gates);
+    const paths = data.gatePaths
+      .map((p) => computePathMetrics(p, gatesById, { overlap: 0 }))
+      .sort((a, b) => (b.seqMo.mid - a.seqMo.mid) || (b.costUsdM.mid - a.costUsdM.mid));
+    const longest = paths[0];
+    const costliest = [...paths].sort((a, b) => b.costUsdM.mid - a.costUsdM.mid)[0];
+    const cliffs = summarizeCliffs(data.cliffs, data.cliffTypes, 2026);
+    const erosion4yr8 = frontierErosion(0.08, 48);
+
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi"><b>${data.gates.length} / ${data.gatePaths.length}</b><span>Certification gates &amp; paths</span></div>
+      <div class="kpi bad"><b>${fmt.n(longest.seqMo.mid, 0)} mo</b><span>Longest path (<code>${longest.fh}</code>)</span></div>
+      <div class="kpi warn"><b>$${fmt.n(costliest.costUsdM.mid, 0)}M</b><span>Costliest direct burn (<code>${costliest.fh}</code>)</span></div>
+      <div class="kpi"><b>$${fmt.n(cliffs.totalSalesBn, 1)}B</b><span>Patent-cliff sales (${cliffs.count} drugs)</span></div>
+      <div class="kpi bad"><b>+${fmt.pct(erosion4yr8, 1)}</b><span>Frontier gap after 4 yr @ 8%/yr</span></div>
+    `;
+
+    // 1. Inline SVG Gate-Path Timeline
+    const tlHost = clear(document.getElementById('chart-timeline'));
+    const W = 920, left = 210, right = 110, rowH = 30, topPad = 24, botPad = 30;
+    const H = topPad + paths.length * rowH + botPad;
+    const maxMo = Math.ceil(Math.max(...paths.map((p) => p.seqMo.high)) / 12) * 12;
+    const x = scale(0, maxMo, left, W - right);
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, tlHost);
+
+    for (const t of ticks(maxMo, 6)) {
+      const gx = x(t);
+      svg('line', { x1: gx, y1: topPad - 4, x2: gx, y2: H - botPad, stroke: COL.line, 'stroke-dasharray': '2 3' }, s);
+      text(s, gx, H - 10, `${Math.round(t)}m`, { 'text-anchor': 'middle', class: 'lbl', fill: COL.muted });
+    }
+    const x48 = x(48);
+    svg('line', { x1: x48, y1: topPad - 6, x2: x48, y2: H - botPad, stroke: COL.terra, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, s);
+    text(s, x48, topPad - 8, '4 yr', { 'text-anchor': 'middle', class: 'lbl', fill: COL.terra });
+
+    paths.forEach((p, i) => {
+      const y = topPad + i * rowH;
+      const lbl = `${p.indShort}: ${p.fh}`;
+      text(s, left - 10, y + 18, lbl, { 'text-anchor': 'end', class: 'lbl' });
+
+      // Sequential bar
+      const seqBar = svg('rect', {
+        x: left, y: y + 5, width: Math.max(2, x(p.seqMo.mid) - left), height: 18, rx: 3, fill: '#D3CEC2',
+      }, s);
+      // Parallel bar
+      const col = p.fh === 'ph-biosim' ? COL.terra : COL.teal;
+      const parBar = svg('rect', {
+        x: left, y: y + 8, width: Math.max(2, x(p.parMo.mid) - left), height: 12, rx: 2, fill: col,
+      }, s);
+      // Low-high whisker for sequential range
+      const wy = y + 14;
+      svg('line', { x1: x(p.seqMo.low), y1: wy, x2: x(p.seqMo.high), y2: wy, stroke: COL.ochre, 'stroke-width': 1.8 }, s);
+      svg('circle', { cx: x(p.seqMo.low), cy: wy, r: 2.2, fill: COL.ochre }, s);
+      svg('circle', { cx: x(p.seqMo.high), cy: wy, r: 2.2, fill: COL.ochre }, s);
+
+      const savedTxt = p.delaySavedMo.mid > 0 ? ` (−${fmt.n(p.delaySavedMo.mid, 1)}m parallel)` : '';
+      text(s, Math.max(x(p.seqMo.high), x(p.seqMo.mid)) + 8, y + 18,
+        `${fmt.n(p.parMo.mid, 0)}m / ${fmt.n(p.seqMo.mid, 0)}m`, { class: 'lbl' });
+
+      const tipHtml = `<b>${p.name}</b><br>Seq: ${fmt.n(p.seqMo.low, 0)}–${fmt.n(p.seqMo.high, 0)} mo (mid ${fmt.n(p.seqMo.mid, 1)})<br>Par: ${fmt.n(p.parMo.mid, 1)} mo${savedTxt}<br>Burn: $${fmt.n(p.costUsdM.mid, 2)}M · f=${fmt.pct(p.frontierPace, 0)}/yr (+${fmt.pct(p.erosionSeq.mid, 1)})`;
+      hover(seqBar, tipHtml);
+      hover(parBar, tipHtml);
+    });
+
+    // 2. Frontier Erosion Clock curve chart
+    const erHost = clear(document.getElementById('chart-erosion'));
+    const eW = 480, eH = 276, eL = 46, eR = 76, eT = 24, eB = 34;
+    const xe = scale(0, 8, eL, eW - eR);
+    const maxE = 1.15;
+    const ye = scale(0, maxE, eH - eB, eT);
+    const se = svg('svg', { viewBox: `0 0 ${eW} ${eH}`, class: 'chart' }, erHost);
+
+    for (const v of [0, 0.25, 0.5, 0.75, 1.0]) {
+      const py = ye(v);
+      svg('line', { x1: eL, y1: py, x2: eW - eR, y2: py, stroke: COL.line, 'stroke-dasharray': '2 3' }, se);
+      text(se, eL - 6, py + 4, `+${Math.round(v * 100)}%`, { 'text-anchor': 'end', class: 'lbl' });
+    }
+    for (let yr = 0; yr <= 8; yr += 2) {
+      const px = xe(yr);
+      text(se, px, eH - 12, `${yr} yr`, { 'text-anchor': 'middle', class: 'lbl' });
+    }
+    svg('line', { x1: xe(4), y1: eT, x2: xe(4), y2: eH - eB, stroke: COL.terra, 'stroke-dasharray': '4 3', 'stroke-width': 1.2 }, se);
+    text(se, xe(4), eT - 4, '4 yr queue', { 'text-anchor': 'middle', class: 'lbl', fill: COL.terra });
+
+    const series = [
+      { label: 'Telecom 10%', f: 0.10, col: COL.terra },
+      { label: 'Fast 8%', f: 0.08, col: COL.ochre },
+      { label: 'Chips/Med 5%', f: 0.05, col: COL.teal },
+      { label: 'Auto/SW 3%', f: 0.03, col: COL.indigo },
+      { label: 'Aero/Bio 1%', f: 0.01, col: COL.sage },
+    ];
+    for (const sr of series) {
+      const pts = [];
+      for (let yr = 0; yr <= 8; yr += 0.25) {
+        const ev = Math.min(maxE, frontierErosion(sr.f, yr * 12));
+        pts.push(`${xe(yr).toFixed(1)},${ye(ev).toFixed(1)}`);
+      }
+      svg('polyline', { fill: 'none', stroke: sr.col, 'stroke-width': 2.2, points: pts.join(' ') }, se);
+      const y4 = ye(frontierErosion(sr.f, 48));
+      const dot = svg('circle', { cx: xe(4), cy: y4, r: 3.5, fill: sr.col }, se);
+      hover(dot, `<b>${sr.label}</b><br>At 4 yr queue: <b>+${fmt.pct(frontierErosion(sr.f, 48), 1)}</b><br>At 8 yr queue: <b>+${fmt.pct(frontierErosion(sr.f, 96), 1)}</b>`);
+      const yEnd = ye(Math.min(maxE, frontierErosion(sr.f, 96)));
+      text(se, eW - eR + 6, yEnd + 4, sr.label, { class: 'lbl', fill: sr.col });
+    }
+
+    // 3. Patent cliffs by molecule type
+    const clHost = clear(document.getElementById('chart-cliffs'));
+    const typeRows = Object.values(cliffs.byType)
+      .sort((a, b) => b.salesBn - a.salesBn)
+      .map((t) => [
+        `${t.label} (${t.count})`,
+        t.salesBn,
+        t.type === 'bio' ? COL.terra : t.type === 'small' ? COL.teal : COL.ochre,
+        `<b>${t.label}</b><br>${t.count} drugs · $${fmt.n(t.salesBn, 1)}B/yr<br>Generic/biosimilar uptake: ${fmt.pct(t.uptake, 0)} · India share: ${fmt.pct(t.indiaShare, 0)}`,
+      ]);
+    hBars(clHost, typeRows, { W: 460, left: 145, unit: (v) => `$${fmt.n(v, 1)}B` });
+
+    const topCliffs = cliffs.ranked.slice(0, 5).map((c) => `${c.brand} ($${c.sales}B, US ${c.us})`).join(' · ');
+    document.getElementById('cliff-notes').innerHTML = `Largest US expiries: ${topCliffs}.`;
+
+    // 4. Paths table
+    document.getElementById('tbl-paths').innerHTML = `<thead><tr>
+      <th>Certification path</th><th>Industry</th><th class="n">Gates</th>
+      <th class="n">Seq mid (mo)</th><th class="n">Par mid (mo)</th>
+      <th class="n">Direct cost ($M)</th><th class="n">Fee ($)</th>
+      <th class="n">Frontier f</th><th class="n">Seq erosion</th>
+    </tr></thead><tbody>${paths.map((p) => `<tr>
+      <td><a href="calculator.html?path=${encodeURIComponent(p.fh)}"><b>${p.fh}</b></a><br><span class="small">${p.name}</span></td>
+      <td>${p.indShort}</td>
+      <td class="n">${p.gateCount}</td>
+      <td class="n">${fmt.n(p.seqMo.mid, 1)}</td>
+      <td class="n">${fmt.n(p.parMo.mid, 1)}</td>
+      <td class="n">$${fmt.n(p.costUsdM.mid, 2)}</td>
+      <td class="n">${p.officialFeeUsd > 0 ? fmt.usd(p.officialFeeUsd, 0) : '—'}</td>
+      <td class="n">${fmt.pct(p.frontierPace, 0)}</td>
+      <td class="n">+${fmt.pct(p.erosionSeq.mid, 1)}</td>
+    </tr>`).join('')}</tbody>`;
+  </script>
+</body>
+</html>

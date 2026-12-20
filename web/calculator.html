@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Parallel-Filing &amp; Frontier Erosion Simulator · Certification Wall</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0;">
+      <div class="kicker">Interactive Path &amp; NPV Delay Simulator</div>
+      <h1>Simulate parallel filing overlap, WACC &amp; frontier erosion</h1>
+      <p class="thesis">Select any of the 12 certification paths to compare sequential vs. overlapped filing schedules, direct cash burn, global frontier advance, and patent-cliff NPV loss.</p>
+    </section>
+
+    <div class="calc">
+      <aside class="side card">
+        <div class="ctl">
+          <label for="sel-path">Certification path</label>
+          <select id="sel-path"></select>
+        </div>
+
+        <details class="grp" open>
+          <summary>Queue &amp; Parallelism</summary>
+          <div class="ctl">
+            <label for="rng-ov">Parallel stage overlap <span class="v" id="lbl-ov"></span></label>
+            <input id="rng-ov" type="range" min="0" max="80" step="5" value="25">
+            <div class="src">Overlaps consecutive stages, floored at longest single gate.</div>
+          </div>
+          <div class="ctl">
+            <label for="rng-delay">Extra delay shock (mo) <span class="v" id="lbl-delay"></span></label>
+            <input id="rng-delay" type="range" min="0" max="36" step="3" value="0">
+            <div class="src">Inspection delays, CRLs, or re-testing loops.</div>
+          </div>
+          <div class="ctl">
+            <label for="rng-f">Frontier pace f (%/yr) <span class="v" id="lbl-f"></span></label>
+            <input id="rng-f" type="range" min="0" max="25" step="1" value="5">
+            <div class="src" id="src-f">Defaults to path foothold pace from <code>moats.js</code>.</div>
+          </div>
+        </details>
+
+        <details class="grp" open>
+          <summary>Patent-Cliff NPV Inputs</summary>
+          <div class="ctl">
+            <label for="rng-rev">Peak annual revenue ($M) <span class="v" id="lbl-rev"></span></label>
+            <input id="rng-rev" type="range" min="50" max="2000" step="50" value="500">
+          </div>
+          <div class="ctl">
+            <label for="rng-gm">Gross margin (%) <span class="v" id="lbl-gm"></span></label>
+            <input id="rng-gm" type="range" min="30" max="90" step="5" value="70">
+          </div>
+          <div class="ctl">
+            <label for="rng-wacc">WACC (%/yr) <span class="v" id="lbl-wacc"></span></label>
+            <input id="rng-wacc" type="range" min="4" max="20" step="1" value="10">
+          </div>
+          <div class="ctl">
+            <label for="rng-excl">Exclusivity window (yrs) <span class="v" id="lbl-excl"></span></label>
+            <input id="rng-excl" type="range" min="4" max="15" step="1" value="10">
+          </div>
+        </details>
+      </aside>
+
+      <section style="display:flex;flex-direction:column;gap:14px;">
+        <div class="kpis" id="calc-kpis"></div>
+
+        <div class="card panel">
+          <h3>Stage-by-stage schedule: sequential vs. parallel</h3>
+          <div class="sub" id="gantt-sub"></div>
+          <div class="legend">
+            <span><i style="background:#D3CEC2"></i>Sequential slot</span>
+            <span><i style="background:#1A6B6D"></i>Parallel slot</span>
+            <span><i style="background:#C0553A"></i>Extra delay shock</span>
+          </div>
+          <div id="chart-gantt"></div>
+        </div>
+
+        <div class="card panel">
+          <h3>Delay NPV penalty &amp; frontier erosion across 0–96 month queue</h3>
+          <div class="sub">Solid line = patent-cliff compressed NPV lost ($M); markers show current sequential &amp; parallel filing times.</div>
+          <div id="chart-npv"></div>
+        </div>
+
+        <div class="card panel">
+          <h3>Gate breakdown</h3>
+          <div class="tbl" style="border:0;">
+            <table id="tbl-gates"></table>
+          </div>
+          <div class="small" id="path-note" style="margin-top:10px;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { COL, fmt, renderChrome, svg, text, scale, ticks, hover, clear } from './js/kit.js';
+    import { indexGates, evaluateGatePathScenario, computeDelayNpvPenalty, frontierErosion } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Certification Wall',
+      brandSub: 'ManufacturingAtlas',
+      repo: 'https://github.com/sanh2o/regulatory-certification-wall',
+      tabs: [['home', 'index.html', 'Gates'], ['calc', 'calculator.html', 'Calculator'], ['meth', 'methods.html', 'Methods & sources']],
+      active: 'calc',
+      footerHtml: '<span>Data: ManufacturingAtlas <code>knowhow.js</code> &amp; <code>moats.js</code></span><span><a href="methods.html">Methods &amp; sources</a></span>',
+    });
+
+    const data = await (await fetch('./data/cert_wall.json')).json();
+    const gatesById = indexGates(data.gates);
+    const selPath = document.getElementById('sel-path');
+    data.gatePaths.forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p.fh;
+      opt.textContent = `${p.indShort}: ${p.fh} (${p.name})`;
+      selPath.appendChild(opt);
+    });
+
+    const rOv = document.getElementById('rng-ov');
+    const rDelay = document.getElementById('rng-delay');
+    const rF = document.getElementById('rng-f');
+    const rRev = document.getElementById('rng-rev');
+    const rGm = document.getElementById('rng-gm');
+    const rWacc = document.getElementById('rng-wacc');
+    const rExcl = document.getElementById('rng-excl');
+
+    const qs = new URLSearchParams(location.search);
+    const initialPath = data.gatePaths.find((x) => x.fh === qs.get('path')) || data.gatePaths.find((x) => x.fh === 'ph-biosim') || data.gatePaths[0];
+    selPath.value = initialPath.fh;
+    if (qs.has('ov')) rOv.value = qs.get('ov');
+    if (qs.has('d')) rDelay.value = qs.get('d');
+    if (qs.has('f')) rF.value = qs.get('f');
+    else rF.value = String(Math.round(initialPath.frontierPace * 100));
+    if (qs.has('rev')) rRev.value = qs.get('rev');
+    if (qs.has('wacc')) rWacc.value = qs.get('wacc');
+
+    selPath.addEventListener('change', () => {
+      const p = data.gatePaths.find((x) => x.fh === selPath.value);
+      if (p) rF.value = String(Math.round(p.frontierPace * 100));
+      render();
+    });
+
+    function render() {
+      const pathObj = data.gatePaths.find((x) => x.fh === selPath.value) || data.gatePaths[0];
+      const overlap = +rOv.value / 100;
+      const extraDelayMo = +rDelay.value;
+      const frontierPace = +rF.value / 100;
+      const peakAnnualRevM = +rRev.value;
+      const grossMargin = +rGm.value / 100;
+      const wacc = +rWacc.value / 100;
+      const exclusivityYrs = +rExcl.value;
+
+      document.getElementById('lbl-ov').textContent = `${rOv.value}%`;
+      document.getElementById('lbl-delay').textContent = `${extraDelayMo} mo`;
+      document.getElementById('lbl-f').textContent = `${rF.value}%/yr`;
+      document.getElementById('lbl-rev').textContent = `$${fmt.n(peakAnnualRevM)}M`;
+      document.getElementById('lbl-gm').textContent = `${rGm.value}%`;
+      document.getElementById('lbl-wacc').textContent = `${rWacc.value}%`;
+      document.getElementById('lbl-excl').textContent = `${exclusivityYrs} yr`;
+      document.getElementById('src-f').innerHTML = `Source pace for <code>${pathObj.fh}</code>: <b>${fmt.pct(pathObj.frontierPace, 0)}/yr</b>.`;
+
+      history.replaceState(null, '', `?${new URLSearchParams({
+        path: pathObj.fh,
+        ov: rOv.value,
+        d: rDelay.value,
+        f: rF.value,
+        rev: rRev.value,
+        wacc: rWacc.value,
+      }).toString()}`);
+
+      const sc = evaluateGatePathScenario(pathObj, gatesById, {
+        overlap, extraDelayMo, frontierPace, peakAnnualRevM, grossMargin, wacc, exclusivityYrs,
+      });
+      const { path: pm, npvSeq, npvPar } = sc;
+
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi"><b>${fmt.n(pm.parMo.mid, 1)} vs ${fmt.n(pm.seqMo.mid, 1)} mo</b><span>Parallel vs. sequential (saves ${fmt.n(pm.delaySavedMo.mid, 1)} mo)</span></div>
+        <div class="kpi warn"><b>$${fmt.n(pm.costUsdM.mid, 2)}M</b><span>Direct burn (fee: ${pm.officialFeeUsd > 0 ? fmt.usd(pm.officialFeeUsd, 0) : '$0 listed'})</span></div>
+        <div class="kpi ${pm.erosionPar.mid > 0.25 ? 'bad' : ''}"><b>+${fmt.pct(pm.erosionPar.mid, 1)}</b><span>Frontier gap (parallel) vs +${fmt.pct(pm.erosionSeq.mid, 1)} seq</span></div>
+        <div class="kpi bad"><b>$${fmt.n(npvPar.npvLostToDelayM, 0)}M</b><span>NPV lost (par) · saves $${fmt.n(sc.parallelNpvSavedM, 0)}M vs seq</span></div>
+      `;
+
+      // Gantt chart
+      const gHost = clear(document.getElementById('chart-gantt'));
+      const flatGates = pm.stages.flatMap((st) => st.gates.map((g) => ({ ...g, stageIndex: st.stageIndex })));
+      const W = 740, L = 215, R = 60, rowH = 32, T = 16, B = 28;
+      const maxX = Math.max(24, Math.ceil(Math.max(pm.seqMo.mid, pm.parMo.mid) / 12) * 12);
+      const x = scale(0, maxX, L, W - R);
+      const H = T + flatGates.length * rowH + B;
+      const gs = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, gHost);
+
+      for (const tk of ticks(maxX, 6)) {
+        const px = x(tk);
+        svg('line', { x1: px, y1: T - 4, x2: px, y2: H - B, stroke: COL.line, 'stroke-dasharray': '2 3' }, gs);
+        text(gs, px, H - 8, `${Math.round(tk)}m`, { 'text-anchor': 'middle', class: 'lbl', fill: COL.muted });
+      }
+      flatGates.forEach((g, i) => {
+        const y = T + i * rowH;
+        const shortName = g.name.length > 29 ? g.name.slice(0, 28) + '…' : g.name;
+        text(gs, L - 8, y + 18, `S${g.stageIndex + 1} · ${shortName}`, { 'text-anchor': 'end', class: 'lbl' });
+        const bSeq = svg('rect', {
+          x: x(g.seqStartMid), y: y + 4, width: Math.max(2, x(g.seqEndMid) - x(g.seqStartMid)), height: 10, rx: 2, fill: '#D3CEC2',
+        }, gs);
+        const bPar = svg('rect', {
+          x: x(g.parStartMid), y: y + 15, width: Math.max(2, x(g.parEndMid) - x(g.parStartMid)), height: 10, rx: 2, fill: COL.teal,
+        }, gs);
+        const tipHtml = `<b>${g.name}</b><br>${g.body}<br>Seq: ${fmt.n(g.seqStartMid, 1)}–${fmt.n(g.seqEndMid, 1)} mo<br>Par: ${fmt.n(g.parStartMid, 1)}–${fmt.n(g.parEndMid, 1)} mo<br>Direct: $${fmt.n(g.kLow, 0)}k–$${fmt.n(g.kHigh, 0)}k`;
+        hover(bSeq, tipHtml);
+        hover(bPar, tipHtml);
+      });
+      if (extraDelayMo > 0) {
+        const dStart = pm.parMo.baseMid;
+        svg('rect', {
+          x: x(dStart), y: T, width: Math.max(2, x(dStart + extraDelayMo) - x(dStart)), height: flatGates.length * rowH,
+          fill: COL.terra, opacity: 0.16,
+        }, gs);
+        text(gs, x(dStart + extraDelayMo / 2), T + 12, `+${extraDelayMo}m shock`, { 'text-anchor': 'middle', class: 'lbl', fill: COL.terra });
+      }
+      document.getElementById('gantt-sub').textContent = `${pm.stageCount} stage(s), ${pm.gateCount} unique gate(s) · Remaining exclusivity: ${fmt.n(npvPar.remainingExclYrs, 1)} yr (parallel) vs. ${fmt.n(npvSeq.remainingExclYrs, 1)} yr (sequential).`;
+
+      // NPV delay curve
+      const nHost = clear(document.getElementById('chart-npv'));
+      const nW = 740, nH = 240, nL = 62, nR = 30, nT = 18, nB = 34;
+      const maxDelayPlot = Math.max(96, Math.ceil(pm.seqMo.mid / 12) * 12);
+      const ptsNpv = [];
+      let maxLoss = 100;
+      for (let d = 0; d <= maxDelayPlot; d += 3) {
+        const npv = computeDelayNpvPenalty({ peakAnnualRevM, wacc, exclusivityYrs, delayMonths: d, cashBurnM: pm.costUsdM.mid, grossMargin });
+        ptsNpv.push({ d, loss: npv.npvLostToDelayM, er: frontierErosion(frontierPace, d) });
+        if (npv.npvLostToDelayM > maxLoss) maxLoss = npv.npvLostToDelayM;
+      }
+      const xn = scale(0, maxDelayPlot, nL, nW - nR);
+      const yn = scale(0, maxLoss * 1.12, nH - nB, nT);
+      const ns = svg('svg', { viewBox: `0 0 ${nW} ${nH}`, class: 'chart' }, nHost);
+
+      for (const tk of ticks(maxLoss * 1.1, 4)) {
+        const py = yn(tk);
+        svg('line', { x1: nL, y1: py, x2: nW - nR, y2: py, stroke: COL.line, 'stroke-dasharray': '2 3' }, ns);
+        text(ns, nL - 8, py + 4, `$${Math.round(tk)}M`, { 'text-anchor': 'end', class: 'lbl' });
+      }
+      for (const tk of ticks(maxDelayPlot, 6)) {
+        text(ns, xn(tk), nH - 12, `${Math.round(tk)}m`, { 'text-anchor': 'middle', class: 'lbl' });
+      }
+      svg('polyline', {
+        fill: 'none', stroke: COL.terra, 'stroke-width': 2.4,
+        points: ptsNpv.map((p) => `${xn(p.d).toFixed(1)},${yn(p.loss).toFixed(1)}`).join(' '),
+      }, ns);
+
+      const dotPar = svg('circle', { cx: xn(pm.parMo.mid), cy: yn(npvPar.npvLostToDelayM), r: 5.5, fill: COL.teal, stroke: '#fff', 'stroke-width': 1.5 }, ns);
+      hover(dotPar, `<b>Parallel filing: ${fmt.n(pm.parMo.mid, 1)} mo</b><br>NPV lost: $${fmt.n(npvPar.npvLostToDelayM, 1)}M<br>Frontier gap: +${fmt.pct(pm.erosionPar.mid, 1)}`);
+      text(ns, xn(pm.parMo.mid), yn(npvPar.npvLostToDelayM) - 10, `Par ${fmt.n(pm.parMo.mid, 0)}m`, { 'text-anchor': 'middle', class: 'lbl', fill: COL.teal });
+
+      const dotSeq = svg('circle', { cx: xn(pm.seqMo.mid), cy: yn(npvSeq.npvLostToDelayM), r: 5.5, fill: COL.ochre, stroke: '#fff', 'stroke-width': 1.5 }, ns);
+      hover(dotSeq, `<b>Sequential filing: ${fmt.n(pm.seqMo.mid, 1)} mo</b><br>NPV lost: $${fmt.n(npvSeq.npvLostToDelayM, 1)}M<br>Frontier gap: +${fmt.pct(pm.erosionSeq.mid, 1)}`);
+      text(ns, xn(pm.seqMo.mid), yn(npvSeq.npvLostToDelayM) + 18, `Seq ${fmt.n(pm.seqMo.mid, 0)}m`, { 'text-anchor': 'middle', class: 'lbl', fill: '#8a6115' });
+
+      // Gate table
+      document.getElementById('tbl-gates').innerHTML = `<thead><tr>
+        <th>Stage</th><th>Gate</th><th>Body</th><th class="n">Months</th><th class="n">Direct cost ($k)</th><th class="n">Fee ($)</th><th>Conf.</th>
+      </tr></thead><tbody>${flatGates.map((g) => `<tr>
+        <td class="n">S${g.stageIndex + 1}</td>
+        <td><b>${g.name}</b><br><span class="small">${g.note}</span></td>
+        <td>${g.body}</td>
+        <td class="n">${g.moLow}–${g.moHigh}</td>
+        <td class="n">${fmt.n(g.kLow, 0)}–${fmt.n(g.kHigh, 0)}</td>
+        <td class="n">${g.feeUsd > 0 ? fmt.usd(g.feeUsd, 0) : '—'}</td>
+        <td class="mono">${g.conf}</td>
+      </tr>`).join('')}</tbody>`;
+      document.getElementById('path-note').textContent = pathObj.note;
+    }
+
+    [rOv, rDelay, rF, rRev, rGm, rWacc, rExcl].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>
